@@ -1,0 +1,22 @@
+{
+	"name": "main-backend-operator",
+	"type": "module",
+	"scripts": {
+		"dev": "wrangler dev",
+		"deploy": "wrangler deploy --minify",
+		"cf-typegen": "wrangler types --env-interface CloudflareBindings"
+	},
+	"dependencies": {
+		"dotenv": "^17.2.0",
+		"drizzle-kit": "^0.31.4",
+		"drizzle-orm": "^0.44.2",
+		"hono": "^4.10.2",
+		"hono-rate-limiter": "^0.4.2",
+		"nanoid": "^5.1.6",
+		"resend": "^6.2.2"
+	},
+	"devDependencies": {
+		"@types/node": "^24.0.13",
+		"wrangler": "^4.45.0"
+	}
+}

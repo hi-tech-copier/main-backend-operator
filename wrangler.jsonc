@@ -1,0 +1,49 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "main-backend-operator",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-10-23",
+	"assets": {
+		"binding": "ASSETS",
+		"directory": "./public"
+	},
+	"observability": {
+		"enabled": true
+	},
+	"d1_databases": [  // Optional: keep dev config here
+    {
+      "binding": "DB",
+      "database_name": "products-db",
+      "database_id": "cea445c0-3515-4313-a1e3-28823aecbedd",
+      "migrations_dir": "./drizzle"
+    }
+  ],
+  "env": {
+    "production": {
+      "vars": {
+        "ENVIRONMENT": "production"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "products-db",
+          "database_id": "cea445c0-3515-4313-a1e3-28823aecbedd",
+          "migrations_dir": "./drizzle"
+        }
+      ]
+    },
+    "staging": {
+      "vars": {
+        "ENVIRONMENT": "staging"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "products-db",
+          "database_id": "cea445c0-3515-4313-a1e3-28823aecbedd",
+          "migrations_dir": "./drizzle"
+        }
+      ]
+    }
+  }
+}
